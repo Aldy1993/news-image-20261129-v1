@@ -110,6 +110,9 @@ function inspectPng(bytes: Buffer): PngInfo {
   }
   if (!sawIhdr) throw new Error("no IHDR chunk found");
   if (!sawIend) throw new Error("no IEND chunk found");
+  if (idatBytes === 0) {
+    throw new Error("no IDAT chunk found (image carries no pixel data)");
+  }
   return { chunks, idatBytes, width, height };
 }
 
